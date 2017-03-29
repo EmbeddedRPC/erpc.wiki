@@ -1,6 +1,3 @@
-Introduction
-------------
-
 # Before you begin
 This reference helps software developers use Remote Procedure Calls (RPC) in embedded multicore microcontrollers (eRPC).
 
