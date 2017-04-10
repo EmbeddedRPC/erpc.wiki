@@ -164,10 +164,10 @@ int main()
         /* eRPC server side initialization */
 	erpc_server_init(transport, message_buffer_factory);
 
-	// connect generated service into server, look into erpc_matrix_multiply_server.h
+	/* connect generated service into server, look into erpc_matrix_multiply_server.h */
 	erpc_add_service_to_server(create_MatrixMultiplyService_service());
 
-	// run server
+	/* run server */
 	erpc_server_run(); /* or erpc_server_poll(); */
 
 	return 0;
