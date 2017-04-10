@@ -1,9 +1,13 @@
 # Create and use the eRPC generator
-This chapter describes how to create and use the eRPC generator (_erpcgen_), a tool that generates the shim code for a server and client side.
+This chapter describes how to get and use the eRPC generator (_erpcgen_), a tool that generates the shim code for a server and client side.
 
 The generated shim code handles marshalling and unmarshalling a request. After unmarshalling, on the server side, the shim code implements a function call to the appropriate function (based on the request). An IDL (interface definition language) is used to tell the generator tool about data types and RPC services.
 
-## How to create an eRPC generator
+## Pre-generated eRPC generator tool
+
+The tool can be found on [eRPC releases](https://github.com/EmbeddedRPC/erpc/releases) section on github page. 
+
+## How to create an eRPC generator tool
 * The _erpcgen_ source files are located in the ``erpc/erpcgen/src`` directory.
 * On Windows operating system, users can use Visual Studio Express 2013 or higher (steps for using Visual Studio are in the ``erpc/erpcgen/VisualStudio_v12/ReadMe.txt`` file).
 * To build the _erpcgen_ application on Linux OS or MacOS, the compiler (gcc, g++), make, flex/bison applications, and boost libraries are needed.
@@ -14,7 +18,7 @@ make erpcgen
 
 The output _erpcgen_ applicaton is located in the ``erpc/Debug/<os_type>/erpcgen/`` folder. The ``<os_type>`` is set automatically, based on which build system is used.
 
-## How to use an eRPC generator
+## How to use an eRPC generator tool
 When the _erpcgen_ application is available, you can run it from the command line using the appropriate command line options. Pre-built applications are located in the
 ``<os_type>`` is Windows OS, Linux OS, or MacOS.
 

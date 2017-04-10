@@ -9,4 +9,5 @@ If you are new here, please continue with Introduction section.
 * [Building and using erpcgen](erpcgen)
 * [Infrastructure](eRPC-infrastructure)
 * [Porting](Porting-Guide)
+* [Getting Started](Getting-Started)
 * [Contributing](Contributing)
