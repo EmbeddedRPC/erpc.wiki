@@ -60,6 +60,7 @@ This action will create four files in _erpc_outputs_ folder:
 ### Importing client/server files
 
 `Client project` needs count with __erpc_matrix_multiply.h__ and __erpc_matrix_multiply_client.cpp__ files. In source file where eRPC functions are called needs be included __erpc_matrix_multiply.h__ header file.
+
 `Server project` needs count with __erpc_matrix_multiply.h__, __erpc_matrix_multiply_server.h__ and __erpc_matrix_multiply_server.cpp__ files. In source file where eRPC functions calls are implemented needs be included __erpc_matrix_multiply_server.h__ header file.
 
 ## Import eRPC common files and call functions to init environment.
