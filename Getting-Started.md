@@ -85,7 +85,7 @@ Basic rule is that files don't contain "client" or "server" string in their name
 Basic rule is client files contains "client" string in their names.
 
 - From _ERPCRootDir/erpc_c/infra_ files __client_manager.h__ and __client_manager.cpp__
-- From _ERPCRootDir/erpc_c/setup files __erpc_client_setup.h__ and __erpc_client_setup.cpp__
+- From _ERPCRootDir/erpc_c/setup_ files __erpc_client_setup.h__ and __erpc_client_setup.cpp__
 
 In source file where eRPC client environment init functions are called needs be included __erpc_client_setup.h__ header file.
 
@@ -102,12 +102,12 @@ In source file where eRPC server environment init functions are called needs be 
 
 This chapter shows simplest main source file for client and server side.
 
-###Client main file
+### Client main file
 
 ```
 #include "erpc_matrix_multiply.h"
 #include "erpc_client_setup.h"
-#include "fsl_uart_cmsis.h" // Not eRPC file. Need be replaced with include of transport type.
+#include "fsl_uart_cmsis.h" /* Not eRPC file. Need be replaced with include of transport type. */
 
 int main()
 {
@@ -115,13 +115,13 @@ int main()
 	Matrix matrix1, matrix2, result_matrix = {{0}};
 
 	/* init eRPC client environment */
-    /* UART transport layer initialization */
+        /* UART transport layer initialization */
 	erpc_transport_t transport = erpc_transport_cmsis_uart_init((void *)&DEMO_UART); /* DEMO_UART defined in fsl_uart_cmsis.h */
 
-    /* MessageBufferFactory initialization */
+        /* MessageBufferFactory initialization */
 	erpc_mbf_t message_buffer_factory = erpc_mbf_dynamic_init();
 
-    /* eRPC client side initialization */
+        /* eRPC client side initialization */
 	erpc_client_init(transport, message_buffer_factory);
 
 	/* other code like init matrix1 and matrix2 values */
@@ -142,25 +142,25 @@ int main()
 ```
 #include "erpc_matrix_multiply_server.h"
 #include "erpc_server_setup.h"
-#include "fsl_uart_cmsis.h" // Not eRPC file. Need be replaced with include of transport type.
+#include "fsl_uart_cmsis.h" /* Not eRPC file. Need be replaced with include of transport type. */
 
-// implementation of function call
+/* implementation of function call */
 void erpcMatrixMultiply(Matrix matrix1, Matrix matrix2, Matrix result_matrix)
 {
-	// code for multiplication of matrixes
+	/* code for multiplication of matrixes */
 	...
 }
 
 int main()
 {
 	/* init eRPC server environment */
-    /* UART transport layer initialization */
+        /* UART transport layer initialization */
 	erpc_transport_t transport = erpc_transport_cmsis_uart_init((void *)&DEMO_UART); /* DEMO_UART defined in fsl_uart_cmsis.h */
 
-    /* MessageBufferFactory initialization */
+        /* MessageBufferFactory initialization */
 	erpc_mbf_t message_buffer_factory = erpc_mbf_dynamic_init();
 
-    /* eRPC server side initialization */
+        /* eRPC server side initialization */
 	erpc_server_init(transport, message_buffer_factory);
 
 	// connect generated service into server, look into erpc_matrix_multiply_server.h
