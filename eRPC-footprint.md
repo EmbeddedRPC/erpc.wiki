@@ -28,6 +28,7 @@ Footprint - release target, error checking code in shim code is enabled:
  - client - shim code file: _erpc_matrix_multiply_client.o_
 ```
 file name                        ro code  ro data  rw data
+-----------------------------------------------------------
 basic_codec.o                      194      200
 client_manager.o                   260       32
 crc16.o                             48
@@ -46,6 +47,7 @@ Total:                            1582      340       74
  - server - shim code file: _erpc_matrix_multiply_server.o_
 ```
 file name                        ro code  ro data  rw data
+-----------------------------------------------------------
 basic_codec.o                      194      200
 crc16.o                             48
 erpc_matrix_multiply_server.o      432       28
