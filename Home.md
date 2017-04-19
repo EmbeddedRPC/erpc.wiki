@@ -10,4 +10,5 @@ If you are new here, please continue with Introduction section.
 * [Infrastructure](eRPC-infrastructure)
 * [Porting](Porting-Guide)
 * [Getting Started](Getting-Started)
+* [eRPC footprint](eRPC-footprint)
 * [Contributing](Contributing)
