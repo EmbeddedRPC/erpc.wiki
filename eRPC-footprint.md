@@ -1,4 +1,4 @@
-This page shows footprint of eRPC code used in eRPC Matrix multiplay example. It's role is multiply two matrixes and return result. As a transport is used UART.
+This page shows footprint of eRPC code used in eRPC Matrix multiply example. It's role is multiply two matrixes and return result. As a transport is used UART.
 
 IDL:
 ```C
