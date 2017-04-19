@@ -25,7 +25,7 @@ interface MatrixMultiplyService // cover functions for same topic
 ```
 
 Footprint - release target, error checking code in shim code is enabled:
- - client
+ - client - shim code file: _erpc_matrix_multiply_client.o_
 ```
 file name                        ro code  ro data  rw data
 basic_codec.o                      194      200
@@ -43,7 +43,7 @@ uart_cmsis_transport.o             152       44        2
 Total:                            1582      340       74
 ```
 
- - server
+ - server - shim code file: _erpc_matrix_multiply_server.o_
 ```
 basic_codec.o                      194      200
 crc16.o                             48
