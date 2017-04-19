@@ -37,7 +37,7 @@ interface MatrixMultiplyService // cover functions for same topic
 }
 ```
 
-That is everything. This function will send two matrixes from client to server and one matrix with result will be sent back.
+That is everything. This function will send two matrices from client to server and one matrix with result will be sent back.
 
 ### Generating shim code
 
@@ -112,7 +112,7 @@ This chapter shows simplest main source file for client and server side.
 
 int main()
 {
-	/* Matrixes definitions */
+	/* Matrices definitions */
 	Matrix matrix1, matrix2, result_matrix = {{0}};
 
 	/* init eRPC client environment */
@@ -148,7 +148,7 @@ int main()
 /* implementation of function call */
 void erpcMatrixMultiply(Matrix matrix1, Matrix matrix2, Matrix result_matrix)
 {
-	/* code for multiplication of matrixes */
+	/* code for multiplication of matrices */
 	...
 }
 
