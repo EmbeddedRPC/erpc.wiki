@@ -44,12 +44,12 @@ Annotations provide a way to inform the eRPC generator about specific requests f
 
 This is enough for one type of annotation (when you want to only inform the eRPC generator about a specific attribute of the code). The second type of annotation is extended using the “( )” parentheses. A specific parameter can be placed inside parentheses. This can be a number, text, or other things.
 
-####Supported annotations:
+#### Supported annotations:
 
-#####``@error_return(value)``
+##### ``@error_return(value)``
 When the annotation ``@error_return`` is set, then this _value _ is used for the return value from the client-side called function, when the error will occur inside.
 
-#####``@external int32 i``
+##### ``@external int32 i``
 The ``@external`` annotation allows you to reference a type in an IDL file that already exists in another header file. In order for this to work, the type must be identically defined in the IDL file.
 
 For example, if you have a typedef in a header file (``typedef uint32_t erpc_status_t``), and want to use this typedef, then define the type in your IDL file using the @external annotation: ``@external type erpc_status_t = uint32``.
@@ -57,7 +57,7 @@ For example, if you have a typedef in a header file (``typedef uint32_t erpc_sta
 * This prevents duplicate definitions of the same type.
 * This should work for all type definitions in an IDL file (struct, const, enum, typedef).
 
-#####``@group(string)``
+##### ``@group(string)``
 Interfaces can be grouped and stored in their set of output files via using ``@group`` annotation. ``String`` represent group name, which is used for output files. The file names look like: ``<fileName>_<groupName>``.
 
 Filename | Description
@@ -67,34 +67,34 @@ Filename | Description
 <*outputFileName*>_<*groupName*>_server.h | Server side header for group
 <*outputFileName*>_<*groupName*>_server.cpp | Server shim implementation for group
 
-#####``@id(number)``
+##### ``@id(number)``
 Annotation  ``@id`` set interface/function id number. The _number_ must be unique for each interface/function.
 
-#####``@include(string)``
+##### ``@include(string)``
 The ``string`` value represents the header file to include.
 
-#####``@length(value)``
+##### ``@length(value)``
 This annotation set reference for length _variable_. This can be either a number or variable. This prevents from wrapping list and binary data types to structure. Instead of structure, these data types are present as pointer to the element type. The length of pointer variable depends on _value_.
 
-#####``@no_alloc_errors``
+##### ``@no_alloc_errors``
 Generated files have a default-enabled generating _error checking code_ for catching errors from bad allocations. For disabling generating _errors checking code_ for bad allocation just add ``@no_alloc_errors``.
 
-#####``@no_infra_errors``
+##### ``@no_infra_errors``
 Generated files have a default-enabled generating _error checking code_ for catching errors from codec functions. For disabling generating _errors checking code_ from codec, just add ``@no_infra_errors`` annotation.
 
-#####``@max_length(value)``
+##### ``@max_length(value)``
 Annotation ``@max_length`` sets the maximum size of the string value. This size need be allocated by the client. This annotation simply informs the server how big of a space should be allocated to working with this variable. For example, when the variable is used as the ``inout`` type and the server needs to send back a bigger string, then the client sends it to them.
 
-#####``@nullable``
+##### ``@nullable``
 Annotation ``@nullable`` informs shim code that variables can be set to NULL. Without this annotation, the variable (passed by client, or returned from the server function implementation) cannot be NULL.
 
-#####``@outputDir(string)``
+##### ``@outputDir(string)``
 String value that represents the output path. The output directory can also be set as a command line option for the eRPC generator. When ``@outputDir(string)`` and the eRPC generator command line option are both used, then the path from the IDL file is appended to the path given to the eRPC generator.
 
-#####``@retain``
+##### ``@retain``
 Annotation ``@retain`` prevents the server to call freeing functions on variables, which are used in server function implementation.
 
-#####``@types_header(string)``#####
+##### ``@types_header(string)``
 All type declarations (for example typedef and struct) will be moved into the defined header file. This prevents duplicate definition errors when using ``@group``.
 
 
