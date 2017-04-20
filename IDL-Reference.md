@@ -16,11 +16,11 @@ An expression is accepted in any place where an integer or floating point value 
 #### Supported binary and unary operators
 Operator | Function | Operator | Function
 ---|---|---|---
-+ | addition | ^ | binary XOR
-- | subtraction | << | left shift
-* | multiplication | >> | right shift
-/ | division
-% | modulo | + | no-op (unary operator)
++| addition | ^ | binary XOR
+-| subtraction | << | left shift
+*| multiplication | >> | right shift
+/| division
+%| modulo | + | no-op (unary operator)
 &amp; | binary AND | - | negate (unary operator)
 &#124; | binary OR | ~ | binary inverse (unary operator)
 
