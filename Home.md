@@ -10,7 +10,7 @@ When a remote function is called by the client:
 * The server unserializes the parameters, determines which function was invoked, and calls it.
 * If the function returns a value, then the value is serialized and sent back to the client over the communications channel.
 
-![Remote procedure call system (RPC)](images/RPCblockDiagram.png)
+![Remote procedure call system (RPC)](../images/RPCblockDiagram.png)
 **_marshal_**: to arrange or prepare something in a clear, effective, or organized way. (from [Merriam-Webster dictionary](http://www.merriam-webster.com/) online) For RPC, to "marshal invocation and parameters" means to serialize the function call and its parameters for insertion into the byte stream communication channel. To "unmarshall invocation and parameters" means to unpack or deserialize the function call and its parameters.
 
 The RPC system diagram only shows one direction of communication; it leaves out the reply from the server (to send the invoked function's return value to the client). This reply uses basically the same sequence of events, but flows back from the server to the client.
@@ -41,7 +41,7 @@ eRPC high-level benefits:
 ## eRPC directory and subfolders
 The eRPC files are organized using a top folder (directory) and subfolders underneath.
 
-![RPC system](images/eRPC_directory.png)
+![RPC system](../images/eRPC_directory.png)
 
 * ``erpc``: Contains all important files for the eRPC project layer, like primary ``Makefile``.
   * ``doc``: Contains eRPC documentation.
