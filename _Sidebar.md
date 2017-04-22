@@ -1,6 +1,6 @@
 ### Table of Contents
 
-* [Introduction](Introduction)
+* [Home-Introduction](Home)
 * [IDL Reference](IDL-Reference)
 * [Building and using erpcgen](erpcgen)
 * [Infrastructure](eRPC-infrastructure)
