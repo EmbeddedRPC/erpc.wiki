@@ -1,17 +1,17 @@
-#This section describes the eRPC infrastructure, including infrastructure classes and eRPC generator outputs.
+#This section describes the eRPC infrastructure, including infrastructure classes, and eRPC generator outputs.
 
 ## Infrastructure classes
-Infrastructure source code (in C/C++) is stored in the ``erpc/erpc_c`` directory. For simple use in C code, C-wrapper functions have been created (see [C-wrapper functions](#C-wrapper-functions)) in erpc/erpc_c/setup folder. The infrastructure source code is split into 5 folders: *config*, *infra*, *port*, *setup*, *transports*. The general rule for source code is for file names which do not contain the word *server* or *client* in the name, are common files for both the server and client side.
-Applications don't need to contain all of the existing files.
+The infrastructure source code (in C/C++) is stored in the ``erpc/erpc_c`` directory. For simple use in C code, C-wrapper functions have been created (see [C-wrapper functions](#C-wrapper-functions)) in erpc/erpc_c/setup folder. The infrastructure source code is split into 5 folders: *config*, *infra*, *port*, *setup*, and *transports*. The general rule for source code is for file names, which do not contain the word *server* or *client* in the name, are common files for both the server and client side.
+Applications do not need to contain all of the existing files.
 
 #### *config*
 Holds the user-editable ``erpc_config.h`` header. This file can either be edited in place, or copied to the application code.
 
 #### *infra*
-Contains C++ infrastructure code used to build server and client applications. For most use cases, the APIs in the setup/ folder are easier. Accessing the C++ layer directly is only required if you need to extend eRPC, or for atypical configurations.
+Contains C++ infrastructure code used to build server and client applications. For most use cases, the APIs in the setup/folder are easier. Accessing the C++ layer directly is only required if you need to extend eRPC, or for atypical configurations.
 __Common__:
 * The ``message_buffer.h`` and ``message_buffer.cpp`` files contain functions for working with message buffers (reading/writing data and others).
-* Codecs are used for data serialization. Prototypes of functions for codecs are declared in ``codec.h`` file. The ``basic_codec.cpp`` file contains the first implementation of these functions.
+* Codecs are used for data serialization. Prototypes of functions for codecs are declared in the ``codec.h`` file. The ``basic_codec.cpp`` file contains the first implementation of these functions.
 __Client side__:
 The role of client is to create and to send eRPC requests to the server, and to process the received response (if requested).
   * This is implemented in ``client_manager.h``/``.cpp`` files.
@@ -19,14 +19,14 @@ The role of client is to create and to send eRPC requests to the server, and to 
   * The transport layer and codec have to be set for the client manager.
 __Server side__:
 The role of the server is to receive eRPC requests from the client side, to execute requested functions, and to send the response back (if client requests a result).
-* Prototypes of server functions are declared in server.h; common functions are defined in server.cpp. The ``simple_server.h``/``.cpp`` files contain the first implementation of server-declared functions.
+* Prototypes of server functions are declared in server.h and common functions are defined in server.cpp. The ``simple_server.h``/``.cpp`` files contain the first implementation of server-declared functions.
 * Transport layer and codec have to be set for the server.
 * The ``server.h`` file also contains a prototype for a service class. For each interface declared in an IDL file, the definition for service is generated using the eRPC generator tool. These generated services must be added to the server after its initialization. Without this step, the server cannot handle client requests.
 * The simple server contains 2 functions for message processing: ``run`` and ``poll``. The ``poll`` function only supports the RPMsg transport layer.
 __Client-Server__:
-For bidirectional communication has to be used both, client and server implementation on each side. For these use case were created ``arbitrated_client_manager.h``/``.cpp`` and ``transport_arbitrator.h``/``.cpp`` files.
-* First two files are replacing ``client_manager.h``/``.cpp`` files to work with transport arbitrator.
-* Second two files are special transport layer created for cooperation server/client implementation on one side.
+For bidirectional communication has to be used both, client and server implementation on each side. For these, the use cases were created for the ``arbitrated_client_manager.h``/``.cpp`` and ``transport_arbitrator.h``/``.cpp`` files.
+* The first two files are replacing ``client_manager.h``/``.cpp`` files to work with transport arbitrator.
+* The second two files are special transport layer created for cooperation server/client implementation on one side.
 
 #### *port*
 Contains the eRPC porting layer to adapt to different environments.
@@ -43,11 +43,11 @@ Most transports have a corresponding C transport setup function in the setup/ fo
 Do not forget to add files with the prototypes described in each section into your application projects.
 
 ### Connections between user code, outputs from eRPC generator, and infrastructure classes
-* Client and server applications have to initialize all infrastructures first (for example, server/client, transports, codecs, and others). Refer back to infrastructure classes.
-* For simple use of those C++ objects, C-wrapper functions have been created for C-users. See [C-wrapper functions](#C-wrapper-functions).
+* Client and server applications have to initialize all infrastructures first (for example, server/client, transports, codecs, and others). Refer to infrastructure classes for additional information.
+* For simple use of the C++ objects, C-wrapper functions have been created for C-users. See [C-wrapper functions](#C-wrapper-functions).
 
 #### Client-side application
-After an eRPC client initializes, the code is generated for the client side, and that code can be executed. This generated code for the client serializes data, and uses the client object to create, perform, and release the request. When these client services are no longer needed, call the quit function to tell the server that these client services are not needed anymore, and to de-initialize the client object (including the transport and codec that were used).
+After an eRPC client initializes, the code is generated for the client side, and that code can be executed. This generated code for the client serializes data and uses the client object to create, perform, and release the request. When these client services are no longer needed, call the quit function to tell the server that these client services are not needed anymore, and to de-initialize the client object (including the transport and codec that were used).
 
 #### Server-side application
 After the eRPC server initializes, a service should be added to the server. Services are generated using the shim code for the server-side application. Each interface defined in an IDL file is generated as a server service (see interfaces and infrastructure classes). After that, the function for running the server can be executed. From this point in time, the server is waiting for requests from the client.

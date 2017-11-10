@@ -21,7 +21,7 @@ RPC implementations typically use a combination of a tool (eRPC generator from N
 ## Why use NXP eRPC for multicore systems?
 NXP eRPC offers:
 * An easy way to create a client/server (core0/core1) application.
-* Multiple platforms: NXP’s ``erpcgen`` tool is designed to be executable on most used operating systems (Mac OS, Windows ® OS, and Linux ® OS).
+* Multiple platforms: NXP’s ``erpcgen`` tool is designed to be executable on most used operating systems (macOS®, Windows® OS, and Linux® OS).
 * A simple changing transport layer (same applications can use a different transport medium).
 * The server application can be _blocking_ (when a server serves only for client requests) or _non-blocking_ (when a server is also executing other code when the client requests).
 
@@ -29,7 +29,7 @@ eRPC high-level benefits:
 * Lightweight but scalable
 * Small generated code size
 * Abstracted transport interface
-* Abstracted serialization layer (and it can be replaced)
+* Abstracted serialization layer (it can be replaced)
 * Small size of serialized data
 * Designed to work well with C, but flexible enough to support object-oriented languages like C++
 * Asynchronous notifications from server to client
@@ -73,5 +73,6 @@ Filename | Description
 <_outputFileName_>_server.h | Server side header
 <_outputFileName_>_client.cpp | Client shim implementation
 <_outputFileName_>_server.cpp | Server shim implementation
+erpc_crc16.h | Crc start value common for whole application
 
 All type definitions are generated into the common ``<outputFileName>.h`` header file. This is the only file that clients need to include. The server-side projects need to include one more header (``<outputFileName>_server.h``), which contains the class definition for the server service class. The server initialization code must include this file (``<outputFileName>_server.h``), in order to create the service class instance.

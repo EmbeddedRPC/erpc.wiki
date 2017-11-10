@@ -4,7 +4,7 @@ Follow the same rules as in C/C++. Identifiers must start with an alphabetic cha
 #### Literals
 The following literal values are supported:
 * **Integer**: Decimal (base 10) is the default. Hex values are prefixed with '0x' and binary values are prefixed with '0b'. Integer literals may be suffixed with 'u', 'ul', or 'ull', and are case-insensitive.
-* **Floating point**: A decimal point prefixed and/or suffixed by decimal character sequences. The decimal point is required to form a floating point value. The optional exponent follows with no extra whitespace, and consists of 'e' or 'E', optional +/-, and a decimal sequence.
+* **Floating point**: A decimal point prefixed and/or suffixed by decimal character sequences. The decimal point is required to form a floating point value. The optional exponent follows with no extra whitespace, consists of an 'e' or 'E', optional +/-, and a decimal sequence.
 * **Strings**: are contained in double quotes. The usual escape sequences that begun with a backslash are supported, as well as hex character escapes such as "\x7d". Multiple consecutive string literals are accepted anywhere a string is valid in the grammar, and are concatenated into a single string.
 
 #### Whitespace
@@ -46,6 +46,9 @@ This is enough for one type of annotation (when you want to only inform the eRPC
 
 #### Supported annotations:
 
+##### ``@discriminator(string)``
+When non-encapsulated unions are used, discriminator needs be specified with using this annotation.
+
 ##### ``@error_return(value)``
 When the annotation ``@error_return`` is set, then this _value _ is used for the return value from the client-side called function, when the error will occur inside.
 
@@ -76,23 +79,41 @@ The ``string`` value represents the header file to include.
 ##### ``@length(value)``
 This annotation set reference for length _variable_. This can be either a number or variable. This prevents from wrapping list and binary data types to structure. Instead of structure, these data types are present as pointer to the element type. The length of pointer variable depends on _value_.
 
+##### ``@max_length(value)``
+Annotation ``@max_length`` sets the maximum size of the string value. This size need be allocated by the client. This annotation simply informs the server how big of a space should be allocated to working with this variable. For example, when the variable is used as the ``inout`` type and the server needs to send back a bigger string, then the client sends it to them.
+
+##### ``@name(string)``
+Annotation ``@name`` sets data type, function's param or structure's member name. This is invented for cases when the erpcgen is complaining about using IDL's reserved words, but for selected output programming language these are not reserved words.
+
+##### ``@nested``
+This annotation helps identify functions, which are calling another eRPC function in their implementations. The server object needs to be set to the client.
+
 ##### ``@no_alloc_errors``
 Generated files have a default-enabled generating _error checking code_ for catching errors from bad allocations. For disabling generating _errors checking code_ for bad allocation just add ``@no_alloc_errors``.
+
+##### ``@no_const_param``
+When this annotation is set to program, then no "const" word are generated for functions parameters.
 
 ##### ``@no_infra_errors``
 Generated files have a default-enabled generating _error checking code_ for catching errors from codec functions. For disabling generating _errors checking code_ from codec, just add ``@no_infra_errors`` annotation.
 
-##### ``@max_length(value)``
-Annotation ``@max_length`` sets the maximum size of the string value. This size need be allocated by the client. This annotation simply informs the server how big of a space should be allocated to working with this variable. For example, when the variable is used as the ``inout`` type and the server needs to send back a bigger string, then the client sends it to them.
-
 ##### ``@nullable``
 Annotation ``@nullable`` informs shim code that variables can be set to NULL. Without this annotation, the variable (passed by client, or returned from the server function implementation) cannot be NULL.
 
-##### ``@outputDir(string)``
-String value that represents the output path. The output directory can also be set as a command line option for the eRPC generator. When ``@outputDir(string)`` and the eRPC generator command line option are both used, then the path from the IDL file is appended to the path given to the eRPC generator.
+##### ``@output_dir(string)``
+String value that represents the output path. The output directory can also be set as a command line option for the eRPC generator. When ``@output_dir(string)`` and the eRPC generator command line option are both used, the path from the IDL file is appended to the path given to the eRPC generator.
 
 ##### ``@retain``
 Annotation ``@retain`` prevents the server to call freeing functions on variables, which are used in server function implementation.
+
+##### ``@shared``
+When this annotation is set to function's parameter or structure's member, then data are not serialized, just an address to data. This can be used in multicore system with shared memory pool.
+
+##### ``@shared_memory_begin(value)``
+This annotation sets begin address of shared memory. When this is used generated code controls if given address is from this memory pool.
+
+##### ``@shared_memory_end(value)``
+This annotation sets end address of shared memory. When this is used generated code controls if given address is from this memory pool.
 
 ##### ``@types_header(string)``
 All type declarations (for example typedef and struct) will be moved into the defined header file. This prevents duplicate definition errors when using ``@group``.
@@ -109,10 +130,13 @@ The ``program`` statement does not cause any code to generate by itself. It is u
 
 ### Supported annotations
 ```
-@outputDir(string)
 @include(string)
-@no_infra_errors
 @no_alloc_errors
+@no_const_param
+@no_infra_errors
+@output_dir(string)
+@shared_memory_begin(value)
+@shared_memory_end(value)
 @types_header
 ```
 
@@ -132,6 +156,8 @@ Supported annotations are used _before a interface declaration_.
 ```
 @group(string)
 @id(number)
+@include(string)
+@name(string)
 ```
 
 ## Functions
@@ -154,15 +180,18 @@ Attributes are placed inside parentheses ( ), similar to how it is done in C-fun
 Supported annotations are used _before a function declaration_.
 
 ```
-@id(number)
 @error_return(value)
+@external
+@id(number)
+@name(string)
+@nested
 ```
 
 ### Functions parameters annotations
 Parameters annotations are set after parameter name. Supported annotations are described for each data type in chapters bellow.
 *Prototype:*
 ```C
-oneway function(string a @max_length(10), list<int32> b @length(c), int32 c)
+function(string a @max_length(10), list<int32> b @length(c), int32 c) -> @nullable list<int32>
 ```
 
 ## Data types supported
@@ -171,6 +200,8 @@ These are the built-in, atomic, scalar, complex types supported by ``erpcgen``. 
 ##### Supported annotations
 ```
 @external
+@name(string)
+@shared
 ```
 
 ### Alias (type definition)
@@ -195,7 +226,7 @@ int64 | int64_t | float | float
 string |  char* | double | double
 
 #### Strings and UTF-8
-The string length is determined by the terminating null Byte, which means that no null characters may be included in the middle of the string. The major impact of this is that UTF-8 is not fully supported. If the arbitrary UTF-8 text is intended to be transferred, then the binary type must be used.
+The string length is determined by the terminating null byte, which means that no null characters may be included in the middle of the string. The major impact of this is that UTF-8 is not fully supported. If the arbitrary UTF-8 text is intended to be transferred, then the binary type must be used.
 
 ##### Supported annotations
 ```
@@ -218,9 +249,9 @@ struct binary_t {
 
 ##### Supported annotations
 ```
-@retain
 @length(value)
 @max_length(value)
+@retain
 ```
 
 
@@ -243,16 +274,21 @@ typedef enum enumColor {
     green = 10,
     blue = 20
 } enumColor;
+
+```
+##### Supported annotations
+```
+@name(string)
 ```
 
 ## Structures
-Structures are created with an implicit ``typedef`` for the name provided in the IDL file.
+Structures are created with an implicit ``typedef`` for the name provided in the IDL file. When "byref" keyword is used in front of structure's member declaration, then structure's member is serialized through reference.
 
 #### IDL definition
 ```C
 struct A {
     int32 a
-    float b
+    byref float b
 }
 ```
 
@@ -261,7 +297,7 @@ struct A {
 typedef struct A A;
 struct A {
     int32_t a;
-    float b;
+    float *b;
 };
 ```
 
@@ -273,12 +309,84 @@ For all functions that either _return a structure_ or _pass a structure as a par
 
 #### Supported annotations
 ```
-@retain
+@name(string)
 @nullable
+@retain
 ```
 
 ### Discriminated Unions
-A discriminated union is simply a struct with one or more scalar types, one or more unions, and any other necessary data members for the struct. A discriminated union allows a user to create a kind of variant object, thereby allowing a user to send or return data of different types wrapped in a common struct definition. The definition of a discriminated union in the IDL file uses a _switch-statement-like_ syntax to define which union member is valid for the corresponding discriminator value.
+A discriminated union allows a user to create a kind of variant object, thereby allowing a user to send or return data of different types. The definition of a discriminated union in the IDL file uses a _switch-statement-like_ syntax to define which union member is valid for the corresponding discriminator value. The eRPC is recognizing two types of discriminated unions:
+
+`1.` Non-encapsulated union: A definition of union type is placed in global scope. A discriminator needs be defined through annotation ``@discriminator(disriminator_name)``.
+
+#### IDL definition
+```C
+enum enumType{ A, B, C, D, E, F }
+union unionType
+{
+    case A:
+        int32 a
+    case B:
+        float b
+    case C:
+    case D, E:
+        list<int32> c
+    case F:
+        int32 x
+        int32 y
+    default:
+        int32 z
+}
+
+struct A
+{
+    int32 discriminator;
+    unionType data @discriminator(discriminator);
+}
+```
+
+#### C definition
+```C
+enum enumType
+{
+    A=1,
+    B=2,
+    C=3,
+    D=4,
+    E=5,
+    F=6
+}enumType;
+
+typedef union unionType unionType;
+typedef struct A A;
+
+union unionType
+{
+    int32_t a;
+    float b;
+    list_0 c;
+    struct {
+        int32_t x;
+        int32_t y;
+    };
+    int32_t z;
+};
+
+struct A {
+    int32_t discriminator;
+    unionType data;
+};
+```
+
+#### Supported annotations
+```
+@discriminator
+@name(string)
+@nullable
+@retain
+```
+
+`2.` Encapsulated unions: A definition of union type is part of a structure with one or more scalar types, one or more unions, and any other necessary data members for the struct. A discriminator is presented as member of current structure.
 
 #### IDL definition
 ```C
@@ -305,7 +413,18 @@ struct A {
 
 #### C definition
 ```C
+enum enumType
+{
+    A=1,
+    B=2,
+    C=3,
+    D=4,
+    E=5,
+    F=6
+}enumType;
+
 typedef struct A A;
+
 struct A {
     int32_t discriminator;
     union
@@ -322,16 +441,15 @@ struct A {
 };
 ```
 
+#### Supported annotations
+```
+@name(string)
+```
+
 Discriminated unions have a few special features:
 * As shown for cases C, D, and E, you can assign the same union member to multiple discriminator values, either by allowing case definitions to fall through, or by providing a list of discriminator values within a single case.
 * Case F shows that discriminated unions also allow generation of anonymous structs within the union.
 * There is also the ‘default’ case, which is invoked if the discriminator value is set to something not defined explicitly by one of the union cases within the IDL.
-
-#### Supported annotations
-```
-@retain
-@nullable
-```
 
 ### Lists
 The IDL type representation for this type is ``list<typename>``.
@@ -351,9 +469,10 @@ For simplicity, the names of the synthesized list structures are currently set t
 
 #### Supported annotations
 ```
-@retain
 @length
 @max_length
+@nullable
+@retain
 ```
 
 ### Arrays
@@ -371,19 +490,7 @@ functionName(int [8][10] a) -> int [8][4]
 
 #### C definition
 ```C
-int * (functionName(const int32_t (*a)[8][10]))[8][4];
-```
-
-One “*” character is added because arrays and structures are sent as _pointers to the parameter_. This is shown in the routing section below. If a type alias is used, then the return value is a pointer to the typedef name.
-
-* erpc:
-```C
-type INTTYPE = int[8][10]
-functionName(INTTYPE a) -> INTTYPE;
-```
-* output:
-```C
-INTTYPE* functionName(INTTYPE *a);
+int * (functionName(int32_t a[8][10]))[8][4];
 ```
 
 #### Supported annotations
@@ -391,8 +498,37 @@ INTTYPE* functionName(INTTYPE *a);
 @retain
 ```
 
-### Constants
-The IDL supports declarations of constants. These constants are replicated in the generated output. Constants are defined with the ``const`` keyword. They look just like constant global variables in C, and include a type and name (in that order).
+### Callbacks
+Callback is another name of the function data type. This data type can be used as others' data types. This data type is intended for sending the function reference through eRPC call to the second side. The second side can then be the executed real function. The Callback type is declared outside of the interface. The Callback function is declared inside interface. The Callback function is regular eRPC function, which the address can be passed to the another eRPC function as a parameter value.
+
+#### IDL definition
+```C
+oneway callback1_t(int32 a, int32 b)
+
+interface Core0Interface
+{
+    oneway myFun(in callback1_t pCallback1_t)
+
+    @include("callbacks1.h") 
+    callback1_t callback1; // Function declaration
+}
+```
+
+#### C definition
+```C
+typedef void (*callback1_t)(int32_t a, int32_t b);
+
+void myFun(const callback1_t pCallback1_t);
+
+void callback1(int32_t a, int32_t b);
+```
+#### Supported annotations
+```
+@nullable
+```
+
+## Constants
+The IDL supports declarations of constants. These constants are replicated in the generated output. Constants are defined with the ``const`` keyword. They look just like the constant global variables in C, and include a type and name (in that order).
 
 String constant prototype: ``const string kVersion = stringValue``
 
@@ -417,15 +553,15 @@ Data type | in | out | inout | Returns |
 **string** | char *param | _char *param_ | char *param | _Not supported_
 **enum** | B param | B *param | B *param | B
 **struct** | const A *param | A *param | A *param | _Not supported_
-**list** | const list_0 *param | _const list_0 *param_ | list_0 *param | _Not supported_
-**array** | const int32 (*param)[5] | int32 (*param)[5] | int32 (*param)[5] | _Not supported_
+**list** | const list_0 *param | list_0 *param | list_0 *param | _Not supported_
+**array** | const int32 param[5] | int32 param[5] | int32 param[5] | _Not supported_
 
 If a type definition is used, then all pointers are generated as shown in the two previous tables. Instead of these types, the type definition name is used.
-Sometimes variable need have set annotation to work for some cases. For example ``out string`` need set ``@max_length`` annotation to inform server how big memory space need allocate for string. This size should client allocate on client side and it will be filled by shim code.
+The variable needs to have a set annotation to work for some cases. For example, ``out string`` need set `, and `@max_length`` annotation inform the server the how much memory space needs to be allocated for the string. This size should be allocated by the client on the client side, and is filled by shim code.
 
 ### Allocating and freeing space policy
-* **On the client side:** All memory space has to be allocated and provided by user code. Shim code only reads from or writes into this memory space.
-* **On the server side:** All memory space is allocated and provided by shim code. User code only reads from or writes into this memory space.
+* **On the client side:** All memory space has to be allocated and provided by the user code. The shim code only reads from or writes into this memory space.
+* **On the server side:** All memory space is allocated and provided by the shim code. The user code only reads from or writes into this memory space.
 
 When the client uses a ``list`` data type, the code has to allocate space for the elements and put the number of elements in ``elementsCount``. The client can set ``elementsCount`` to “0”.
 

@@ -5,13 +5,13 @@ The generated shim code handles marshalling and unmarshalling a request. After u
 
 ## Pre-generated eRPC generator tool
 
-The tool can be found on [eRPC releases](https://github.com/EmbeddedRPC/erpc/releases) section on github page. 
+The tool can be found on [eRPC releases](https://github.com/EmbeddedRPC/erpc/releases) section on github page.
 
 ## How to create an eRPC generator tool
 * The _erpcgen_ source files are located in the ``erpc/erpcgen/src`` directory.
-* On Windows operating system, users can use Visual Studio Express 2013 or higher (steps for using Visual Studio are in the ``erpc/erpcgen/VisualStudio_v12/ReadMe.txt`` file).
-* To build the _erpcgen_ application on Linux OS or MacOS, the compiler (gcc, g++), make, flex/bison applications, and boost libraries are needed.
-* If you are using the Linux OS or MacOS, build the application using the command (which must be executed in the ``erpc/`` directory):
+* On the Windows operating system, users can use Visual Studio Express 2013 or higher (steps for using Visual Studio are in the ``erpc/erpcgen/VisualStudio_v12/ReadMe.txt`` file).
+* To build the _erpcgen_ application on Linux OS or macOS, the compiler (gcc, g++), make, flex/bison applications, and boost libraries are needed.
+* If you are using the Linux OS or macOS, build the application using the command (which must be executed in the ``erpc/`` directory):
 ```
 make erpcgen
 ```
@@ -20,9 +20,9 @@ The output _erpcgen_ applicaton is located in the ``erpc/Debug/<os_type>/erpcgen
 
 ## How to use an eRPC generator tool
 When the _erpcgen_ application is available, you can run it from the command line using the appropriate command line options. Pre-built applications are located in the
-``<os_type>`` is Windows OS, Linux OS, or MacOS.
+``<os_type>`` is Windows OS, Linux OS, or macOS.
 
-## _erpcgen_ command line options
+### _erpcgen_ command line options
 ###### ``-?`` or ``—help``
 Shows supported commands
 

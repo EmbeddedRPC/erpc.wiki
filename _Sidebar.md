@@ -7,4 +7,5 @@
 * [Porting](Porting-Guide)
 * [Getting Started](Getting-Started)
 * [eRPC footprint](eRPC-footprint)
+* [Building and using erpcsniffer](erpcsniffer)
 * [Contributing](Contributing)

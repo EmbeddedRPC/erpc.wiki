@@ -1,4 +1,4 @@
-This page shows footprint of eRPC code used in eRPC Matrix multiply example. It's role is multiply two matrices and return result. As a transport is used UART.
+This page shows a footprint of the eRPC code used in the eRPC Matrix multiply example. It's role is multiply two matrices and return a result. A transport is used for UART.
 
 IDL:
 ```C
@@ -20,7 +20,7 @@ type Matrix = int32[matrix_size][matrix_size];
 
 interface MatrixMultiplyService // cover functions for same topic
 {
-	erpcMatrixMultiply(in Matrix matrix1, in Matrix matrix2, out Matrix result_matrix) -> void
+    erpcMatrixMultiply(in Matrix matrix1, in Matrix matrix2, out Matrix result_matrix) -> void
 }
 ```
 
