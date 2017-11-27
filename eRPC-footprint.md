@@ -29,36 +29,36 @@ Footprint - release target, error checking code in shim code is enabled:
 
 file name | ro code | ro data |rw data
 ---|---|---|---
-basic_codec.o                   |   194   |   200   |     0
-client_manager.o                |   260   |    32   |     0
-crc16.o                         |    48   |     0   |     0
-erpc_client_setup.o             |   164   |    24   |    48
-erpc_matrix_multiply_client.o   |   412   |     8   |     0
-erpc_port_stdlib.o              |    16   |     0   |     0
-erpc_setup_mbf_dynamic.o        |    74   |    32   |     8
-erpc_setup_uart_cmsis.o         |    28   |     0   |    16
-framed_transport.o              |   136   |     0   |     0
+basic_codec.o                   |   296   |   192   |     0
+client_manager.o                |   302   |    36   |     0
+crc16.o                         |    64   |     0   |     0
+erpc_client_setup.o             |   174   |    24   |    48
+erpc_matrix_multiply_client.o   |   288   |     4   |     0
+erpc_port_stdlib.o              |    32   |     0   |     0
+erpc_setup_mbf_dynamic.o        |    78   |    32   |     8
+erpc_setup_uart_cmsis.o         |    36   |     0   |    16
+framed_transport.o              |   142   |     0   |     0
 message_buffer.o                |    98   |     0   |     0
-uart_cmsis_transport.o          |   152   |    44   |     2
+uart_cmsis_transport.o          |   192   |    44   |     2
 ---|---|---|---
-**Total:**                          |  **1582**   |   **340**   |    **74**
+**Total:**                          |  **1702**   |   **332**   |    **74**
 
 
  - server - shim code file: _erpc_matrix_multiply_server.o_
 
 file name | ro code | ro data |rw data
 ---|---|---|---
-basic_codec.o                  |    194   |   200    |    0
-crc16.o                        |     48   |     0    |    0
-erpc_matrix_multiply_server.o  |    432   |    28    |    0
-erpc_port_stdlib.o             |     16   |     0    |    0
-erpc_server_setup.o            |    184   |    24    |   48
-erpc_setup_mbf_dynamic.o       |     74   |    32    |    8
-erpc_setup_uart_cmsis.o        |     28   |     0    |   16
-framed_transport.o             |    136   |     0    |    0
+basic_codec.o                  |    296   |   192    |    0
+crc16.o                        |     64   |     0    |    0
+erpc_matrix_multiply_server.o  |    316   |    24    |    16
+erpc_port_stdlib.o             |     32   |     0    |    0
+erpc_server_setup.o            |    230   |    24    |   48
+erpc_setup_mbf_dynamic.o       |     78   |    32    |    8
+erpc_setup_uart_cmsis.o        |     36   |     0    |   16
+framed_transport.o             |    142   |     0    |    0
 message_buffer.o               |    108   |     0    |    0
-server.o                       |    120   |     0    |    0
-simple_server.o                |    240   |    36    |    0
-uart_cmsis_transport.o         |    156   |    44    |    2
+server.o                       |    118   |     0    |    0
+simple_server.o                |    360   |    40    |    0
+uart_cmsis_transport.o         |    196   |    44    |    2
 ---|---|---|---
-**Total:**                         |   **1736**   |   **364**    |   **74**
+**Total:**                         |   **1976**   |   **356**    |   **90**
