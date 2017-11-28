@@ -24,7 +24,7 @@ interface MatrixMultiplyService // cover functions for same topic
 }
 ```
 
-Footprint - release target, error checking code in shim code is enabled:
+Footprint - release target, error checking code in shim code is enabled, compiled in IAR 8.20.1.14188:
  - client - shim code file: _erpc_matrix_multiply_client.o_
 
 file name | ro code | ro data |rw data
