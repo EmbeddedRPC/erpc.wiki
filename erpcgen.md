@@ -16,7 +16,7 @@ The tool can be found on [eRPC releases](https://github.com/EmbeddedRPC/erpc/rel
 make erpcgen
 ```
 
-The output _erpcgen_ applicaton is located in the ``erpc/Debug/<os_type>/erpcgen/`` folder. The ``<os_type>`` is set automatically, based on which build system is used.
+The output _erpcgen_ application is located in the ``erpc/Debug/<os_type>/erpcgen/`` folder. The ``<os_type>`` is set automatically, based on which build system is used.
 
 ## How to use an eRPC generator tool
 When the _erpcgen_ application is available, you can run it from the command line using the appropriate command line options. Pre-built applications are located in the
