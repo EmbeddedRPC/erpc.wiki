@@ -85,9 +85,6 @@ Annotation ``@max_length`` sets the maximum size of the string value. This size 
 ##### ``@name(string)``
 Annotation ``@name`` sets data type, function's param or structure's member name. This is invented for cases when the erpcgen is complaining about using IDL's reserved words, but for selected output programming language these are not reserved words.
 
-##### ``@nested``
-This annotation helps identify functions, which are calling another eRPC function in their implementations. The server object needs to be set to the client.
-
 ##### ``@no_alloc_errors``
 Generated files have a default-enabled generating _error checking code_ for catching errors from bad allocations. For disabling generating _errors checking code_ for bad allocation just add ``@no_alloc_errors``.
 
@@ -184,7 +181,6 @@ Supported annotations are used _before a function declaration_.
 @external
 @id(number)
 @name(string)
-@nested
 ```
 
 ### Functions parameters annotations
@@ -509,7 +505,7 @@ interface Core0Interface
 {
     oneway myFun(in callback1_t pCallback1_t)
 
-    @include("callbacks1.h") 
+    @include("callbacks1.h")
     callback1_t callback1; // Function declaration
 }
 ```
