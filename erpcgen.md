@@ -9,7 +9,7 @@ The tool can be found on [eRPC releases](https://github.com/EmbeddedRPC/erpc/rel
 
 ## How to create an eRPC generator tool
 * The _erpcgen_ source files are located in the ``erpc/erpcgen/src`` directory.
-* On the Windows operating system, users can use Visual Studio Express 2013 or higher (steps for using Visual Studio are in the ``erpc/erpcgen/VisualStudio_v12/ReadMe.txt`` file).
+* On the Windows operating system, users can use Visual Studio Express 2017 or higher (steps for using Visual Studio are in the ``erpc/erpcgen/VisualStudio_v14/ReadMe.txt`` file).
 * To build the _erpcgen_ application on Linux OS or macOS, the compiler (gcc, g++), make, flex/bison applications, and boost libraries are needed.
 * If you are using the Linux OS or macOS, build the application using the command (which must be executed in the ``erpc/`` directory):
 ```
