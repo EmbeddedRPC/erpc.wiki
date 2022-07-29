@@ -1,4 +1,4 @@
-### Table of Contents
+# Table of Contents
 
 * [Home-Introduction](Home)
 * [IDL Reference](IDL-Reference)
