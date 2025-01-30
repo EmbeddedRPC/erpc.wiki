@@ -543,17 +543,16 @@ int * (functionName(int32_t a[8][10]))[8][4];
 ```
 
 ### Callbacks
-Callback is another name of the function data type. This data type can be used as others' data types. This data type is intended for sending the function reference through eRPC call to the second side. The second side can then be the executed real function. The Callback type is declared outside of the interface. The Callback function is declared inside interface. The Callback function is regular eRPC function, which the address can be passed to the another eRPC function as a parameter value.
+Callback is another name of the function data type. This data type can be used as others' data types. This data type is intended for sending the function reference through eRPC call to the second side. The second side can then be the executed real function. The Callback type and the Callback function are both declared inside the interface. The Callback function is regular eRPC function, which the address can be passed to the another eRPC function as a parameter value.
 
 #### IDL definition
 ```C
-oneway callback1_t(int32 a, int32 b)
-
 interface Core0Interface
 {
+    type oneway callback1_t(int32 a, int32 b)
+
     oneway myFun(in callback1_t pCallback1_t)
 
-    @include("callbacks1.h")
     callback1_t callback1; // Function declaration
 }
 ```
